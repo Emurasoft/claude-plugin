@@ -37,6 +37,17 @@ Every tool takes `timeoutSeconds` (default 60; `RunMacro` defaults to 600). Tool
 | `mcp__plugin_emeditor-mcp_emeditor__RunMacro` | Runs a macro from a file or an inline script. |
 | `mcp__plugin_emeditor-mcp_emeditor__SetCsvMode` | Switches a document to a CSV format or back to Normal. |
 
+## Tool annotations
+
+MCP tools can carry annotations which are hints about a tool's behavior.
+
+| Annotation | Default | Meaning |
+| --- | --- | --- |
+| `readOnlyHint` | `false` | The tool does not create or modify files or the environment. |
+| `destructiveHint` | `true` | The tool may modify or remove files. If `false`, updates are additive only. Meaningful only when `readOnlyHint` is `false`. |
+| `idempotentHint` | `false` | Calling the tool repeatedly with the same arguments has no additional effect. Meaningful only when `readOnlyHint` is `false`. |
+| `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. Only `RunMacro` uses this hint, because a macro can call external tools. |
+
 ## License
 
 MIT. See [LICENSE](../../LICENSE).

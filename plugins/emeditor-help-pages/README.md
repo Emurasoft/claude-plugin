@@ -13,10 +13,6 @@ See [CLAUDE.md](https://github.com/Emurasoft/claude-plugin/blob/main/CLAUDE.md) 
 
 No authentication is required.
 
-## Learn more
-
-See the [repository README](https://github.com/Emurasoft/emeditor-help-mcp#readme) for instructions for other apps and for development.
-
 ## License
 
 MIT. See [LICENSE](https://github.com/Emurasoft/claude-plugin/blob/main/LICENSE).
