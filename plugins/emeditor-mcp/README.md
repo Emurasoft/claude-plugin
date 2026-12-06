@@ -9,7 +9,7 @@ Claude Code plugin that connects to a running EmEditor and exposes the editor's 
 - `emeditor-mcp.exe` available on PATH or in the `Emurasoft.EmEditor64*` Appx package folder.
 - If EmEditor runs elevated, Claude Code must run elevated too; the named pipe refuses a lower integrity level.
 
-See [CLAUDE.md](../../CLAUDE.md) for installation and for how the launcher finds `emeditor-mcp.exe`.
+See [CLAUDE.md](https://github.com/Emurasoft/claude-plugin/blob/main/CLAUDE.md) for installation and for how the launcher finds `emeditor-mcp.exe`.
 
 ## Tools
 
@@ -50,4 +50,4 @@ MCP tools can carry annotations which are hints about a tool's behavior.
 
 ## License
 
-MIT. See [LICENSE](../../LICENSE).
+MIT. See [LICENSE](https://github.com/Emurasoft/claude-plugin/blob/main/LICENSE).
