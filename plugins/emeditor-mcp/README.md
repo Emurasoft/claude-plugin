@@ -37,6 +37,20 @@ Every tool takes `timeoutSeconds` (default 60; `RunMacro` defaults to 600). Tool
 | `mcp__plugin_emeditor-mcp_emeditor__RunMacro` | Runs a macro from a file or an inline script. |
 | `mcp__plugin_emeditor-mcp_emeditor__SetCsvMode` | Switches a document to a CSV format or back to Normal. |
 
+## Tool annotations
+
+MCP tools can carry annotations: optional hints about a tool's behavior. The [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) defines these fields:
+
+| Annotation | Default | Meaning |
+| --- | --- | --- |
+| `title` | None | A human-readable name for display. |
+| `readOnlyHint` | `false` | The tool does not modify its environment. |
+| `destructiveHint` | `true` | The tool may perform destructive updates. If `false`, updates are additive only. Meaningful only when `readOnlyHint` is `false`. |
+| `idempotentHint` | `false` | Calling the tool repeatedly with the same arguments has no additional effect. Meaningful only when `readOnlyHint` is `false`. |
+| `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. |
+
+Annotations are hints, not guarantees. A server may omit any of them, in which case the default applies, and clients should not treat them as security controls.
+
 ## License
 
 MIT. See [LICENSE](../../LICENSE).
