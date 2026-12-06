@@ -27,8 +27,6 @@ claude plugin install emeditor-mcp@emurasoft
 
 Start a new session, or run `/reload-plugins`, and check the server with `/mcp`.
 
-If you previously added the help-pages server manually with `claude mcp add`, remove that entry first with `claude mcp remove emeditor-help-pages`. The plugin registers the same endpoint under different tool names, so otherwise you run two copies of the same server.
-
 ## Plugins
 
 ### emeditor-help-pages
@@ -43,10 +41,6 @@ Requirements: Windows x64, EmEditor running, and **Enable MCP Server** on under 
 
 The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_emeditor__<Tool>`.
 
-## Marketplace name
-
-`Emurasoft/emeditor-help-mcp` also declares a marketplace named `emurasoft`. Only one marketplace with that name can be registered at a time, so remove the older one before adding this repo.
-
 ## Validation
 
 - Parse the manifests: `Get-ChildItem -Recurse -Filter *.json | ForEach-Object { Get-Content -Raw $_ | ConvertFrom-Json }`
@@ -57,5 +51,4 @@ PATH changes made while a Claude Code session is running do not reach it; restar
 
 ## Conventions
 
-- MIT license; see `LICENSE`.
 - When information would otherwise appear in both a README and this file, keep it here and link to it from the README.
