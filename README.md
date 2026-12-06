@@ -7,7 +7,26 @@ Claude Code plugins from Emurasoft for working with EmEditor.
 | [emeditor-help-pages](plugins/emeditor-help-pages/README.md) | Searches and reads the EmEditor help pages at https://help.emeditor.com. | None; connects to a remote server. |
 | [emeditor-mcp](plugins/emeditor-mcp/README.md) | Controls EmEditor: reads, searches, and edits documents, opens and saves files, and runs macros. | Windows x64, and EmEditor running with MCP enabled. |
 
-See [CLAUDE.md](CLAUDE.md) for installation and repository details.
+See [CLAUDE.md](CLAUDE.md) for repository details.
+
+## Installation
+
+Add the marketplace once:
+
+```text
+claude plugin marketplace add Emurasoft/claude-plugin
+```
+
+Then install a plugin:
+
+```text
+claude plugin install emeditor-help-pages@emurasoft
+claude plugin install emeditor-mcp@emurasoft
+```
+
+Start a new session, or run `/reload-plugins`, and check the server with `/mcp`.
+
+If you previously added the help-pages server manually with `claude mcp add`, remove that entry first with `claude mcp remove emeditor-help-pages`. The plugin registers the same endpoint under different tool names, so otherwise you run two copies of the same server.
 
 ## License
 
