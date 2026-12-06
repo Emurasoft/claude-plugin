@@ -43,11 +43,10 @@ MCP tools can carry annotations: optional hints about a tool's behavior. The [MC
 
 | Annotation | Default | Meaning |
 | --- | --- | --- |
-| `title` | None | A human-readable name for display. |
-| `readOnlyHint` | `false` | The tool does not modify its environment. |
-| `destructiveHint` | `true` | The tool may perform destructive updates. If `false`, updates are additive only. Meaningful only when `readOnlyHint` is `false`. |
+| `readOnlyHint` | `false` | The tool does not create or modify files or the environment. |
+| `destructiveHint` | `true` | The tool may modify or remove files. If `false`, updates are additive only. Meaningful only when `readOnlyHint` is `false`. |
 | `idempotentHint` | `false` | Calling the tool repeatedly with the same arguments has no additional effect. Meaningful only when `readOnlyHint` is `false`. |
-| `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. |
+| `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. Only `RunMacro` uses this hint, because a macro can call external tools. |
 
 Annotations are hints, not guarantees. A server may omit any of them, in which case the default applies, and clients should not treat them as security controls.
 
