@@ -20,7 +20,3 @@ MCP tools can carry annotations which are hints about a tool's behavior.
 | `destructiveHint` | `true` | The tool may modify or remove files. If `false`, updates are additive only. Meaningful only when `readOnlyHint` is `false`. |
 | `idempotentHint` | `false` | Calling the tool repeatedly with the same arguments has no additional effect. Meaningful only when `readOnlyHint` is `false`. |
 | `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. Only `RunMacro` uses this hint, because a macro can call external tools. |
-
-## License
-
-MIT. See [LICENSE](https://github.com/Emurasoft/claude-plugin/blob/main/LICENSE).
