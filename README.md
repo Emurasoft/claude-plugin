@@ -27,7 +27,3 @@ claude plugin install emeditor-mcp@emurasoft
 Start a new session, or run `/reload-plugins`, and check the server with `/mcp`.
 
 If you previously added the help-pages server manually with `claude mcp add`, remove that entry first with `claude mcp remove emeditor-help-pages`. The plugin registers the same endpoint under different tool names, so otherwise you run two copies of the same server.
-
-## License
-
-MIT. See [LICENSE](https://github.com/Emurasoft/claude-plugin/blob/main/LICENSE).
