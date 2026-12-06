@@ -1,6 +1,7 @@
 {
 	"mcpServers": {
 		"emeditor": {
+			"type": "stdio",
 			"command": "cmd",
 			"args": [
 				"/c",

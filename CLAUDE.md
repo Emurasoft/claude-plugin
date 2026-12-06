@@ -8,7 +8,7 @@ This repo is the Claude Code marketplace `emurasoft`, published from `Emurasoft/
 - `plugins/<name>/.claude-plugin/plugin.json` is the plugin manifest.
 - `plugins/<name>/.mcp.json` declares the plugin's MCP servers, when it has any.
 
-Plugin IDs are `<plugin>@emurasoft`. Manifests carry no `version`; Claude Code derives the version from the source commit, so every commit is installable.
+Plugin IDs are `<plugin>@emurasoft`. Manifests carry no `version`; Claude Code derives the version from the source commit, so every commit is installable. Ignore the `version` warning from `claude plugin validate .`: it is expected, and adding a `version` would stop new commits from being picked up as updates.
 
 ## Installation
 
