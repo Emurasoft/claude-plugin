@@ -48,8 +48,6 @@ MCP tools can carry annotations: optional hints about a tool's behavior. The [MC
 | `idempotentHint` | `false` | Calling the tool repeatedly with the same arguments has no additional effect. Meaningful only when `readOnlyHint` is `false`. |
 | `openWorldHint` | `true` | The tool may interact with an open world of external entities rather than a closed set. Only `RunMacro` uses this hint, because a macro can call external tools. |
 
-Annotations are hints, not guarantees. A server may omit any of them, in which case the default applies, and clients should not treat them as security controls.
-
 ## License
 
 MIT. See [LICENSE](../../LICENSE).
