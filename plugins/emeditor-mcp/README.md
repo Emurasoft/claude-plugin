@@ -39,7 +39,7 @@ Every tool takes `timeoutSeconds` (default 60; `RunMacro` defaults to 600). Tool
 
 ## Tool annotations
 
-MCP tools can carry annotations: optional hints about a tool's behavior. The [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations) defines these fields:
+MCP tools can carry annotations which are hints about a tool's behavior.
 
 | Annotation | Default | Meaning |
 | --- | --- | --- |
