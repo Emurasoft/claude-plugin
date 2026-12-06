@@ -1,0 +1,17 @@
+{
+	"name": "emeditor-mcp",
+	"displayName": "EmEditor",
+	"description": "Control EmEditor from Claude Code: read, search, and edit documents, open and save files, and run macros.",
+	"author": {
+		"name": "Emurasoft, Inc.",
+		"url": "https://www.emeditor.com"
+	},
+	"homepage": "https://www.emeditor.com/",
+	"repository": "https://github.com/Emurasoft/claude-plugin",
+	"license": "MIT",
+	"keywords": ["emeditor", "editor", "mcp", "text-editor"],
+	"icon": "./icon.png",
+	"documentationUrl": "https://github.com/Emurasoft/claude-plugin/blob/main/plugins/emeditor-mcp/README.md",
+	"supportUrl": "https://github.com/Emurasoft/claude-plugin/issues",
+	"privacyPolicyUrl": "https://www.emeditor.com/about/privacy-policy/"
+}
