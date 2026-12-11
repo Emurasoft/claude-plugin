@@ -1,9 +1,9 @@
 @echo off
-rem Starts EmEditor when it is closed, then runs the shim as the MCP server.
+rem Finds the shim and runs it as the MCP server relay.
 rem Claude Code runs this as a stdio server, so nothing but the shim's output
-rem may reach stdout. The shim relays the client's JSON-RPC to EmEditor; the
-rem start-emeditor call before it only brings the editor up, and its exit code
-rem is a diagnostic rather than a failure.
+rem may reach stdout. The shim relays the client's JSON-RPC to EmEditor; while
+rem EmEditor is closed it answers the session itself, serving its cached tool
+rem list plus StartEmEditor, which opens the editor when the model calls it.
 setlocal
 
 rem EMEDITOR_SHIM overrides the shim location. When it is set, it must name an
@@ -42,11 +42,5 @@ if not defined SHIM (
 :run_shim
 rem call keeps control here when the shim is a batch file: invoking one batch
 rem file from another without call ends the caller, and the relay would never run.
-rem
-rem Waits up to 10 seconds for the editor's MCP pipe. When it does not appear,
-rem the relay below still starts: the session keeps its cached tools and answers.
-rem Its output goes to stderr so it cannot interrupt the JSON-RPC on stdout.
-call "%SHIM%" start-emeditor >&2
-
 call "%SHIM%"
 exit /b %ERRORLEVEL%
