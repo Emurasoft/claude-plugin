@@ -1,3 +1,3 @@
 @echo off
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -Command "$ErrorActionPreference='SilentlyContinue'; $shim=$null; $p=where.exe emeditor-mcp.exe 2>$null | Select-Object -First 1; if($p){$shim=$p}; if(-not $shim){try{$shim=Get-AppxPackage -Name 'Emurasoft.EmEditor64*' | ForEach-Object { Join-Path $_.InstallLocation 'emeditor-mcp.exe' } | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1}catch{}}; if(-not $shim){[Console]::Error.WriteLine('emeditor-mcp.exe was not found. Install EmEditor with MCP support, or add the folder containing emeditor-mcp.exe to PATH.'); exit 1}; & $shim; exit $LASTEXITCODE"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0launch.ps1"
 exit /b %ERRORLEVEL%

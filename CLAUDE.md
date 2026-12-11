@@ -35,9 +35,9 @@ Remote HTTP MCP server `help` at https://help.emeditor.com/mcp. No authenticatio
 
 ### emeditor-mcp
 
-Windows-only stdio server that connects Claude Code to a running EmEditor. `scripts/launch.cmd` finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package, and runs it; the shim relays JSON-RPC to EmEditor over a named pipe. No binary is bundled in this repo and there is no environment override.
+Windows-only stdio server that connects Claude Code to EmEditor. `scripts/launch.cmd` runs `scripts/launch.ps1`, which finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package. It runs `emeditor-mcp start-emeditor` to open EmEditor when it is closed, then runs the shim, which relays JSON-RPC to EmEditor over a named pipe. No binary is bundled in this repo and there is no environment override.
 
-Requirements: Windows x64, EmEditor running, and **Enable MCP Server** on under **Customize > AI Options**. An elevated EmEditor requires an elevated Claude Code, because the named pipe refuses a lower integrity level.
+Requirements: Windows x64, EmEditor with **Enable MCP Server** on under **Customize > AI Options**. The launcher starts EmEditor if it is closed; when the editor's MCP server is off, the start call waits 10 seconds and the session continues without the editor's tools. An elevated EmEditor requires an elevated Claude Code, because the named pipe refuses a lower integrity level.
 
 The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_emeditor__<Tool>`.
 
@@ -45,7 +45,7 @@ The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_e
 
 - Parse the manifests: `Get-ChildItem -Recurse -Filter *.json | ForEach-Object { Get-Content -Raw $_ | ConvertFrom-Json }`
 - Validate the marketplace: `claude plugin validate .`
-- Smoke-test the launcher with the dev build on PATH: pipe an `initialize` JSON-RPC line into `cmd /c plugins\emeditor-mcp\scripts\launch.cmd`. A JSON-RPC reply means the launcher found and ran the shim; a `-32000` reply means EmEditor is not running.
+- Smoke-test the launcher with the dev build on PATH: pipe an `initialize` JSON-RPC line into `cmd /c plugins\emeditor-mcp\scripts\launch.cmd`. The launcher opens EmEditor first, so a JSON-RPC reply means it found the shim and the editor's MCP pipe is listening; a `-32000` reply means the editor's MCP server is off or did not come up within 10 seconds.
 
 PATH changes made while a Claude Code session is running do not reach it; restart the session.
 

@@ -1,10 +1,10 @@
 # EmEditor
 
-Claude Code plugin that connects to a running EmEditor and exposes the editor's tools: read, search, and edit documents, open and save files, use CSV tools, and run macros.
+Claude Code plugin that connects to EmEditor and exposes the editor's tools: read, search, and edit documents, open and save files, use CSV tools, and run macros. The launcher starts EmEditor if it is not running.
 
 ## Requirements
 
-- EmEditor is running, with **Enable MCP Server** on under **Customize > AI Options**.
+- EmEditor with **Enable MCP Server** on under **Customize > AI Options**.
 - `emeditor-mcp.exe` available on PATH or in the `Emurasoft.EmEditor64*` Appx package folder.
 - If EmEditor runs elevated, Claude Code must run elevated too; the named pipe refuses a lower integrity level.
 
