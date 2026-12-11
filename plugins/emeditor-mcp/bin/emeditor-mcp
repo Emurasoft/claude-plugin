@@ -1,12 +1,12 @@
 #!/bin/sh
-# Starts EmEditor when it is closed, then runs the shim as the MCP server.
+# Finds the shim and runs it as the MCP server relay.
 # Claude Code runs this as a stdio server, so nothing but the shim's output
-# may reach stdout. The shim relays the client's JSON-RPC to EmEditor; the
-# start-emeditor call before it only brings the editor up, and its exit code
-# is a diagnostic rather than a failure.
+# may reach stdout. The shim relays the client's JSON-RPC to EmEditor; while
+# EmEditor is closed it answers the session itself, serving its cached tool
+# list plus StartEmEditor, which opens the editor when the model calls it.
 #
 # On macOS the shim ships inside the app bundle at Contents/Helpers, and that
-# is where it has to run: start-emeditor looks upward from its own location
+# is where it has to run: StartEmEditor looks upward from its own location
 # for EmEditor.app, so a copy elsewhere could not open a closed editor.
 set -u
 
@@ -44,10 +44,5 @@ else
         exit 1
     fi
 fi
-
-# Waits up to 10 seconds for the editor's MCP socket. When it does not appear,
-# the relay below still starts: the session keeps its cached tools and answers.
-# Its output goes to stderr so it cannot interrupt the JSON-RPC on stdout.
-"$shim" start-emeditor >&2
 
 exec "$shim"

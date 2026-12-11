@@ -15,12 +15,12 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'launcher-test-'))
 const REQUEST = '{"jsonrpc":"2.0","id":1,"method":"initialize"}'
 const SERVER_INFO = '{"jsonrpc":"2.0","id":1,"result":{"serverInfo":{"name":"launcher-test","version":"0.0.0"}}}'
 
-// The stub answers the start-emeditor call on stderr and one JSON-RPC request
-// on stdout, like the real shim, without needing an editor.
+// The stub fails the test if the launcher passes any argument, and answers one
+// JSON-RPC request on stdout, like the real relay without needing an editor.
 const stubSource = `const args = process.argv.slice(2)
-if (args[0] === 'start-emeditor') {
-  process.stderr.write('launcher-test: start-emeditor\\n')
-  process.exit(0)
+if (args.length > 0) {
+  process.stderr.write('launcher-test: unexpected argument ' + args.join(' ') + '\\n')
+  process.exit(1)
 }
 process.stdin.once('data', () => {
   process.stdout.write('{"jsonrpc":"2.0","id":1,"result":{"serverInfo":{"name":"launcher-test","version":"0.0.0"}}}\\n')
@@ -40,9 +40,8 @@ if (isWindows) {
 }
 
 // Windows cannot execute a .cmd directly, so go through the shell the way
-// Claude Code does. The request is written only after start-emeditor has
-// answered, because the launcher runs the shim twice and a request queued
-// before the first run can be lost.
+// Claude Code does. The launcher runs the shim once, so the request can be
+// written as soon as the process starts.
 function runLauncher(env, request) {
   const command = isWindows ? process.env.ComSpec || 'cmd.exe' : launcher
   const args = isWindows ? ['/c', launcher] : []
@@ -53,25 +52,17 @@ function runLauncher(env, request) {
     })
     let stdout = ''
     let stderr = ''
-    let sent = false
-    const sendRequest = () => {
-      if (sent || !request) {
-        return
-      }
-      sent = true
+    if (request) {
       child.stdin.write(`${request}\n`)
     }
-    const timer = setTimeout(sendRequest, 3000)
     child.stdout.on('data', (chunk) => {
       stdout += chunk
     })
     child.stderr.on('data', (chunk) => {
       stderr += chunk
-      sendRequest()
     })
     child.on('error', reject)
     child.on('close', (code) => {
-      clearTimeout(timer)
       resolve({ code, stdout, stderr })
     })
   })
@@ -90,7 +81,10 @@ function expectServes(result, label) {
   const lines = result.stdout.split('\n').filter((line) => line !== '')
   check(lines.length === 1, `${label}: expected one stdout line, got ${lines.length}`)
   check(lines[0] === SERVER_INFO, `${label}: unexpected stdout: ${result.stdout}`)
-  check(result.stderr.includes('start-emeditor'), `${label}: stderr is missing start-emeditor`)
+  check(
+    !result.stderr.includes('unexpected argument'),
+    `${label}: launcher passed an argument to the shim: ${result.stderr}`,
+  )
 }
 
 function expectLauncherError(result, label, message) {
