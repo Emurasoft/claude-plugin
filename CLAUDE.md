@@ -45,7 +45,7 @@ The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_e
 
 - Parse the manifests: `Get-ChildItem -Recurse -Filter *.json | ForEach-Object { Get-Content -Raw $_ | ConvertFrom-Json }`
 - Validate the marketplace: `claude plugin validate .`
-- Smoke-test the launcher with the dev build on PATH: pipe an `initialize` JSON-RPC line into `cmd /c plugins\emeditor-mcp\scripts\launch.cmd`. The launcher opens EmEditor first, so a JSON-RPC reply means it found the shim and the editor's MCP pipe is listening; a `-32000` reply means the editor's MCP server is off or did not come up within 10 seconds.
+- Smoke-test the launcher with the dev build on PATH (`$env:PATH = 'x64\Debug;' + $env:PATH`): keep a client's stdin open on `cmd /c plugins\emeditor-mcp\scripts\launch.cmd`, send an `initialize` line, and read the reply. The launcher opens EmEditor first, so the reply is the editor's own handshake when its MCP pipe is listening and the shim's local handshake when it is not. A pipe that closes stdin at once gets no reply, because the shim ends on end of input without answering.
 
 PATH changes made while a Claude Code session is running do not reach it; restart the session.
 
