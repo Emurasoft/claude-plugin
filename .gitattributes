@@ -1,0 +1,6 @@
+# Launchers must keep the line endings their interpreter expects, whatever
+# core.autocrlf is set to. The extensionless launcher is matched by path
+# because git cannot infer an ending from a name without an extension.
+*.sh text eol=lf
+*.cmd text eol=crlf
+plugins/emeditor-mcp/bin/emeditor-mcp text eol=lf
