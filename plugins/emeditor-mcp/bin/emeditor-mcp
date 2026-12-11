@@ -1,0 +1,53 @@
+#!/bin/sh
+# Starts EmEditor when it is closed, then runs the shim as the MCP server.
+# Claude Code runs this as a stdio server, so nothing but the shim's output
+# may reach stdout. The shim relays the client's JSON-RPC to EmEditor; the
+# start-emeditor call before it only brings the editor up, and its exit code
+# is a diagnostic rather than a failure.
+#
+# On macOS the shim ships inside the app bundle at Contents/Helpers, and that
+# is where it has to run: start-emeditor looks upward from its own location
+# for EmEditor.app, so a copy elsewhere could not open a closed editor.
+set -u
+
+# EMEDITOR_SHIM overrides the shim location. When it is set, it must name an
+# existing emeditor-mcp helper: the override is authoritative, so a bad value
+# is an error rather than a reason to use a different binary.
+shim="${EMEDITOR_SHIM:-}"
+
+if [ -n "$shim" ]; then
+    if [ -d "$shim" ]; then
+        echo "EMEDITOR_SHIM must point to the emeditor-mcp helper, not a directory: \"$shim\"" >&2
+        exit 1
+    fi
+    if [ ! -f "$shim" ]; then
+        echo "EMEDITOR_SHIM is set to \"$shim\", but that file does not exist." >&2
+        exit 1
+    fi
+else
+    helper="Contents/Helpers/emeditor-mcp"
+    system_app="/Applications/EmEditor.app/$helper"
+    user_app=""
+    if [ -n "${HOME:-}" ]; then
+        user_app="$HOME/Applications/EmEditor.app/$helper"
+    fi
+
+    for candidate in "$system_app" "$user_app"; do
+        if [ -n "$candidate" ] && [ -f "$candidate" ] && [ -x "$candidate" ]; then
+            shim="$candidate"
+            break
+        fi
+    done
+
+    if [ -z "$shim" ]; then
+        echo "EmEditor.app was not found. Install EmEditor for macOS, or set EMEDITOR_SHIM to the emeditor-mcp helper inside it." >&2
+        exit 1
+    fi
+fi
+
+# Waits up to 10 seconds for the editor's MCP socket. When it does not appear,
+# the relay below still starts: the session keeps its cached tools and answers.
+# Its output goes to stderr so it cannot interrupt the JSON-RPC on stdout.
+"$shim" start-emeditor >&2
+
+exec "$shim"
