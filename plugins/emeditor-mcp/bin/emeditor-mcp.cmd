@@ -40,10 +40,13 @@ if not defined SHIM (
 )
 
 :run_shim
+rem call keeps control here when the shim is a batch file: invoking one batch
+rem file from another without call ends the caller, and the relay would never run.
+rem
 rem Waits up to 10 seconds for the editor's MCP pipe. When it does not appear,
 rem the relay below still starts: the session keeps its cached tools and answers.
 rem Its output goes to stderr so it cannot interrupt the JSON-RPC on stdout.
-"%SHIM%" start-emeditor >&2
+call "%SHIM%" start-emeditor >&2
 
-"%SHIM%"
+call "%SHIM%"
 exit /b %ERRORLEVEL%

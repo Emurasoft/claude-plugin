@@ -1,0 +1,49 @@
+name: Smoke-test the launchers
+
+on:
+  pull_request:
+    paths:
+      - "plugins/emeditor-mcp/.mcp.json"
+      - "plugins/emeditor-mcp/bin/**"
+      - ".github/scripts/launcher-smoke-test.js"
+      - ".github/workflows/smoke-test-launchers.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "plugins/emeditor-mcp/.mcp.json"
+      - "plugins/emeditor-mcp/bin/**"
+      - ".github/scripts/launcher-smoke-test.js"
+      - ".github/workflows/smoke-test-launchers.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-test-launchers-${{ github.ref }}
+  cancel-in-progress: true
+
+# Each job runs the launcher Claude Code would run on that OS: the batch file
+# on Windows, the shell script on macOS, which also proves the executable bit
+# survives a fresh checkout. The script checks discovery, stdout cleanliness,
+# and exit codes against a stub shim; it cannot prove the editor connection.
+jobs:
+  launchers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run the launcher
+        run: node .github/scripts/launcher-smoke-test.js

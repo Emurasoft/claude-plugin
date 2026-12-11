@@ -2,11 +2,7 @@
 	"mcpServers": {
 		"emeditor": {
 			"type": "stdio",
-			"command": "cmd",
-			"args": [
-				"/c",
-				"${CLAUDE_PLUGIN_ROOT}/scripts/launch.cmd"
-			]
+			"command": "${CLAUDE_PLUGIN_ROOT}/bin/emeditor-mcp"
 		}
 	}
 }
