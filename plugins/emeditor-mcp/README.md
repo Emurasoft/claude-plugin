@@ -4,11 +4,19 @@ Claude Code plugin that connects to EmEditor and exposes the editor's tools: rea
 
 ## Requirements
 
-- EmEditor with **Enable MCP Server** on under **Customize > AI Options**.
-- `emeditor-mcp.exe` available on PATH or in the `Emurasoft.EmEditor64*` Appx package folder.
+- Windows x64 or macOS, with EmEditor installed.
+- EmEditor with **Enable MCP Server** on under **Customize > AI Options**. On macOS, turn on **Enable AI** as well.
+- The launcher must find the MCP helper. On Windows it is `emeditor-mcp.exe` on PATH or in the `Emurasoft.EmEditor64*` Appx package folder. On macOS it is the helper inside `EmEditor.app`, and the app must be in `/Applications` or `~/Applications`.
 - If EmEditor runs elevated, Claude Code must run elevated too; the named pipe refuses a lower integrity level.
 
-See [CLAUDE.md](https://github.com/Emurasoft/claude-plugin/blob/main/CLAUDE.md) for installation and for how the launcher finds `emeditor-mcp.exe`.
+To use a helper the launcher would not find, such as a development build or an app kept elsewhere, set `EMEDITOR_SHIM` to its full path. The override is authoritative: a path that does not exist is an error rather than a reason to look elsewhere.
+
+See [CLAUDE.md](https://github.com/Emurasoft/claude-plugin/blob/main/CLAUDE.md) for installation and for how the launcher finds the helper on each system.
+
+## Troubleshooting
+
+- `EmEditor.app was not found. Install EmEditor for macOS, or set EMEDITOR_SHIM to the emeditor-mcp helper inside it.` means the app is outside `/Applications` and `~/Applications`. Move it there, or set `EMEDITOR_SHIM`.
+- If `/mcp` reports a permission error for `bin/emeditor-mcp`, the plugin was copied without the launcher's executable bit. Run `chmod +x` on that file.
 
 ## Tool annotations
 

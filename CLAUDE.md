@@ -35,9 +35,15 @@ Remote HTTP MCP server `help` at https://help.emeditor.com/mcp. No authenticatio
 
 ### emeditor-mcp
 
-Windows-only stdio server that connects Claude Code to EmEditor. `scripts/launch.cmd` finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package, where a short inline PowerShell command runs `Get-AppxPackage`; `-Command` is not subject to ExecutionPolicy, so the launcher works on machines that refuse `-ExecutionPolicy Bypass` and needs no `.ps1` file. It runs `emeditor-mcp start-emeditor` to open EmEditor when it is closed, then runs the shim, which relays JSON-RPC to EmEditor over a named pipe. No binary is bundled in this repo and there is no environment override.
+Stdio server that connects Claude Code to EmEditor on Windows and macOS. The plugin ships no binary. `.mcp.json` runs `${CLAUDE_PLUGIN_ROOT}/bin/emeditor-mcp`, a path with no extension that resolves to `bin/emeditor-mcp.cmd` on Windows through `PATHEXT` and to the POSIX launcher `bin/emeditor-mcp` on macOS. Each launcher finds the installed shim, runs `<shim> start-emeditor` so a closed editor opens, then runs the shim as the relay.
 
-Requirements: Windows x64, EmEditor with **Enable MCP Server** on under **Customize > AI Options**. The launcher starts EmEditor if it is closed; when the editor's MCP server is off, the start call waits 10 seconds and the session continues without the editor's tools. An elevated EmEditor requires an elevated Claude Code, because the named pipe refuses a lower integrity level.
+The shim must run from where EmEditor installed it, because `start-emeditor` finds the editor by the shim's own location: on Windows it starts `EmEditor.exe` beside the shim or the Store alias, and on macOS it walks up to the `EmEditor.app` that contains it. A copy of the shim in the plugin cache would relay to a running editor but could not open a closed one, which is why the plugin ships launchers only.
+
+The Windows launcher finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package, where a short inline PowerShell command runs `Get-AppxPackage`; `-Command` is not subject to ExecutionPolicy, so the launcher works on machines that refuse `-ExecutionPolicy Bypass` and needs no `.ps1` file. It calls the shim rather than invoking it directly, so a batch-file shim does not end the launcher before the relay. The macOS launcher looks for `EmEditor.app/Contents/Helpers/emeditor-mcp` in `/Applications`, then in `$HOME/Applications`, and runs it with `exec`. It needs its own executable bit, which a marketplace clone keeps because git stores the file as 755.
+
+`EMEDITOR_SHIM` overrides the shim path on both systems. The override is authoritative: a path that is missing, or that names a directory, is an error rather than a reason to look elsewhere.
+
+Requirements: Windows x64 or macOS, and EmEditor with **Enable MCP Server** on under **Customize > AI Options** (also **Enable AI** on macOS). The launcher starts EmEditor if it is closed; when the editor's MCP server is off, the start call waits 10 seconds and the session continues without the editor's tools. An elevated EmEditor requires an elevated Claude Code, because the named pipe refuses a lower integrity level.
 
 The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_emeditor__<Tool>`.
 
@@ -45,7 +51,8 @@ The server key is `emeditor`, so the tools are named `mcp__plugin_emeditor-mcp_e
 
 - Parse the manifests: `Get-ChildItem -Recurse -Filter *.json | ForEach-Object { Get-Content -Raw $_ | ConvertFrom-Json }`
 - Validate the marketplace: `claude plugin validate .`
-- Smoke-test the launcher with the dev build on PATH (`$env:PATH = 'x64\Debug;' + $env:PATH`): keep a client's stdin open on `cmd /c plugins\emeditor-mcp\scripts\launch.cmd`, send an `initialize` line, and read the reply. The launcher opens EmEditor first, so the reply is the editor's own handshake when its MCP pipe is listening and the shim's local handshake when it is not. A pipe that closes stdin at once gets no reply, because the shim ends on end of input without answering.
+- Smoke-test the launcher with the dev build on PATH (`$env:PATH = 'x64\Debug;' + $env:PATH`): keep a client's stdin open on `cmd /c plugins\emeditor-mcp\bin\emeditor-mcp.cmd`, send an `initialize` line, and read the reply. The launcher opens EmEditor first, so the reply is the editor's own handshake when its MCP pipe is listening and the shim's local handshake when it is not. A pipe that closes stdin at once gets no reply, because the shim ends on end of input without answering.
+- Run the launcher smoke test on the current system: `node .github/scripts/launcher-smoke-test.js`. It stands a stub shim in for EmEditor and checks discovery, stdout, and exit codes. `.github/workflows/smoke-test-launchers.yml` runs it on Windows and macOS.
 
 PATH changes made while a Claude Code session is running do not reach it; restart the session.
 
