@@ -35,7 +35,7 @@ Remote HTTP MCP server `help` at https://help.emeditor.com/mcp. No authenticatio
 
 ### emeditor-mcp
 
-Windows-only stdio server that connects Claude Code to EmEditor. `scripts/launch.cmd` runs `scripts/launch.ps1`, which finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package. It runs `emeditor-mcp start-emeditor` to open EmEditor when it is closed, then runs the shim, which relays JSON-RPC to EmEditor over a named pipe. No binary is bundled in this repo and there is no environment override.
+Windows-only stdio server that connects Claude Code to EmEditor. `scripts/launch.cmd` finds `emeditor-mcp.exe` on PATH, then in an `Emurasoft.EmEditor64*` Appx package, where a short inline PowerShell command runs `Get-AppxPackage`; `-Command` is not subject to ExecutionPolicy, so the launcher works on machines that refuse `-ExecutionPolicy Bypass` and needs no `.ps1` file. It runs `emeditor-mcp start-emeditor` to open EmEditor when it is closed, then runs the shim, which relays JSON-RPC to EmEditor over a named pipe. No binary is bundled in this repo and there is no environment override.
 
 Requirements: Windows x64, EmEditor with **Enable MCP Server** on under **Customize > AI Options**. The launcher starts EmEditor if it is closed; when the editor's MCP server is off, the start call waits 10 seconds and the session continues without the editor's tools. An elevated EmEditor requires an elevated Claude Code, because the named pipe refuses a lower integrity level.
 
