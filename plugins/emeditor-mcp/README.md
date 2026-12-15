@@ -6,10 +6,10 @@ Claude Code plugin that connects to EmEditor and exposes the editor's tools: rea
 
 - Windows x64 or macOS, with EmEditor installed. EmEditor may be closed; the session offers a `StartEmEditor` tool that opens it on request.
 - EmEditor with **Enable MCP Server** on under **Customize > AI Options**. **Enable AI** must also be on; the MCP option is unavailable when it is off.
-- The launcher must find the MCP helper. On Windows it is `emeditor-mcp.exe` on PATH; the MSIX package provides it as an app execution alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`. On macOS it is the helper inside `EmEditor.app`, and the app must be in `/Applications` or `~/Applications`.
+- The launcher must find EmEditor. On Windows it starts `EmEditor.exe /mcp`: the MSIX package provides it as an app execution alias in `%LOCALAPPDATA%\Microsoft\WindowsApps`, and other installs put `EmEditor.exe` on PATH. On macOS the launcher needs the helper inside `EmEditor.app`, and the app must be in `/Applications` or `~/Applications`.
 - If EmEditor runs elevated, Claude Code must run elevated too; the named pipe refuses a lower integrity level.
 
-To use a helper the launcher would not find, such as a development build or an app kept elsewhere, set `EMEDITOR_SHIM` to its full path. The override is authoritative: a path that does not exist is an error rather than a reason to look elsewhere.
+On macOS, to use a helper the launcher would not find, such as a development build or an app kept elsewhere, set `EMEDITOR_SHIM` to its full path. The override is authoritative: a path that does not exist is an error rather than a reason to look elsewhere.
 
 See [CLAUDE.md](https://github.com/Emurasoft/claude-plugin/blob/main/CLAUDE.md) for installation and for how the launcher finds the helper on each system.
 
