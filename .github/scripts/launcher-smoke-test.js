@@ -106,7 +106,7 @@ async function main() {
     expectServes(await runLauncher({ EMEDITOR_SHIM: '' }, REQUEST), 'discovery')
   }
 
-  // Windows checks PATH and the Appx packages instead, which cannot be faked.
+  // Windows discovers the shim on PATH instead, where the MSIX execution alias lives; neither can be faked.
   expectLauncherError(
     await runLauncher({ EMEDITOR_SHIM: path.join(work, 'missing') }, null),
     'missing override',
