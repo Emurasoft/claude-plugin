@@ -1,7 +1,7 @@
 {
 	"name": "emeditor-mcp",
 	"displayName": "EmEditor",
-	"description": "Control EmEditor from Claude Code: read, search, and edit documents, open and save files, and run macros.",
+	"description": "Control EmEditor from Claude Code: read, search, and edit documents, open and save files, use CSV tools, and run macros.",
 	"author": {
 		"name": "Emurasoft, Inc.",
 		"url": "https://www.emeditor.com"
