@@ -23,19 +23,13 @@ if exist "%SHIM%\" (
 goto :run_shim
 
 :find_shim
-rem Prefer the copy on PATH, then the one in an Emurasoft.EmEditor64* MSIX package.
-if not defined SHIM (
-    for %%I in (emeditor-mcp.exe) do set "SHIM=%%~$PATH:I"
-)
-
-rem Get-AppxPackage needs PowerShell, and -Command is not subject to
-rem ExecutionPolicy, so no policy change is needed to run this.
-if not defined SHIM (
-    for /f "usebackq delims=" %%I in (`%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -Command "$ErrorActionPreference = 'SilentlyContinue'; foreach ($package in Get-AppxPackage -Name 'Emurasoft.EmEditor64*') { $candidate = Join-Path $package.InstallLocation 'emeditor-mcp.exe'; if (Test-Path -LiteralPath $candidate) { $candidate; break } }"`) do set "SHIM=%%I"
-)
+rem Find emeditor-mcp.exe on PATH. The MSIX package exposes the shim through a
+rem Windows app execution alias in %LOCALAPPDATA%\Microsoft\WindowsApps, which
+rem is on PATH and launches the packaged shim with package identity.
+for %%I in (emeditor-mcp.exe) do set "SHIM=%%~$PATH:I"
 
 if not defined SHIM (
-    >&2 echo emeditor-mcp.exe was not found. Install EmEditor with MCP support, or add the folder containing emeditor-mcp.exe to PATH.
+    >&2 echo emeditor-mcp.exe was not found on PATH. Install EmEditor with MCP support, or add the folder containing emeditor-mcp.exe to PATH.
     exit /b 1
 )
 
